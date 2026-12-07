@@ -335,3 +335,15 @@ svg.lucide { flex: none; }
   .fade-in { animation: rise .32s var(--ease) both; }
 }
 @keyframes rise { from { translate: 0 4px; } }
+
+@layer components {
+  .advisor { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1.5px dashed var(--line); }
+  .advhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .score { font: 600 32px "Kanit", sans-serif; color: var(--pink); font-variant-numeric: tabular-nums; line-height: 1; }
+  .score small { font: 600 14px "Sarabun", sans-serif; color: var(--mute); }
+  .ct td.neg { color: var(--warn); }
+  .swap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; margin-bottom: 8px; border: 1.5px solid var(--line); border-radius: var(--r-card); background: var(--card); }
+  .swap > span:first-child { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; flex: 1; }
+  .swap .gain { font: 600 18px "Kanit", sans-serif; color: var(--self); font-variant-numeric: tabular-nums; }
+  #calc { scroll-margin-top: 16px; }
+}

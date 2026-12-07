@@ -8,6 +8,7 @@ import { CCH, SHEETS, cState, fmt, own, runCalc, sheetData, sysGuide, type Cell,
 import { st, update } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { EditBar, OwnBar, Rule, ThumbIf } from "@/components/common";
+import { AdvisorView } from "./AdvisorView";
 
 const CAT: Record<string, string> = { auto: "Auto Attack", skill: "Skill", ult: "Ultimate" };
 
@@ -26,6 +27,8 @@ export function CalcView() {
     });
   return (
     <>
+      <AdvisorView />
+      <h2 className="elh" id="calc" style={{ ["--el" as string]: "var(--teal)", marginTop: 0 }}>เครื่องคิดดาเมจ (Kaede, Leafia, Karin)</h2>
       <EditBar />
       <p className="note2">
         <b>ไกด์นี้ระบบคิดเอง ไม่ได้มาจากไกด์ผู้เล่น</b> ตัวคูณดาเมจมาจากวิกิ ส่วนจำนวนครั้งที่ใช้ท่า เวลาที่บัฟทำงาน และอัตราคริ เป็นค่าสมมติที่แก้ได้ด้านล่าง ถ้าค่าสมมติต่างจากในเกม ผลก็จะต่างไปด้วย ไม่ได้คิดดาเมจ Mark, Disc, Emblem และค่าสเตตัสจริงของตัวละคร

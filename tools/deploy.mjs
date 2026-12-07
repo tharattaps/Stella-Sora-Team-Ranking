@@ -13,7 +13,7 @@ const rev = execSync("git rev-parse --short HEAD").toString().trim();
 writeFileSync("dist/.nojekyll", "");
 sh("git init -q -b gh-pages", "dist");
 sh("git add -A", "dist");
-sh(`git commit -q -m "Deploy ${rev}"`, "dist");
+sh(`git commit -q --allow-empty -m "Deploy ${rev}"`, "dist");
 sh(`git push -f "${SITE}" gh-pages:main`, "dist");
 sh(`git push -f "${origin}" gh-pages`, "dist");
 console.log("Deployed " + rev + " to " + SITE + " and the gh-pages branch of origin");

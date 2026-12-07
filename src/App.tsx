@@ -146,6 +146,11 @@ export default function App() {
       <footer className="band src">
         <div className="wrap">
           <p>การ์ดที่มีเกรด Disc และ Emblem: ภาพไกด์ของ @Maygi (youtube.com/@Maygi) ภาพ Trekker โดย @mumumo6</p>
+          <p>
+            Potential จาก System Preset ในเกม บิลด์และทีมจากชุมชน (CN, JP, KR พร้อมเดือนที่โพสต์) และรูป Trekker:{" "}
+            <a href="https://www.gachawiki.info/guides/stella-sora/team-builds/">gachawiki Team Builds (อ่านเมื่อ 8 ธ.ค. 2026)</a> รูปโหลดจากเว็บ gachawiki
+            ถ้าอัปโหลดรูปเองจะใช้รูปที่อัปโหลดแทน
+          </p>
           <FooterLinks />
         </div>
       </footer>

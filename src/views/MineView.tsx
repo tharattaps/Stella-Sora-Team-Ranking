@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import { CH } from "@/data/characters";
-import { TEAMS } from "@/data/teams";
+import { TEAMS } from "@/data/allTeams";
 import type { Team } from "@/data/types";
 import { CHM, best, elIdx, elOk, fillTeam, matchTeam, own, pullList, qOk, tierRank, tierTxt } from "@/lib/core";
 import { goChar, st, update } from "@/lib/store";

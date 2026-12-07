@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, ImagePlus, Star } from "lucide-react";
 import { CH, ELS } from "@/data/characters";
 import { BOARD, POT } from "@/data/teams";
+import { GW, communityBuilds, gwImg, presetBuilds, type GwUse } from "@/lib/gachawiki";
 import { WIKI } from "@/data/wiki";
 import { SK, SKT, KN } from "@/data/skills";
 import { DSRC, SRCS, DISCALL } from "@/data/discs";
@@ -14,11 +15,14 @@ export const DEL: Record<string, string> = Object.fromEntries(DISCALL.map((d) =>
 
 /* ---------- small pieces ---------- */
 
+/** Uploaded picture first, then the gachawiki portrait, then initials */
 export function Avatar({ n, s = 44 }: { n: string; s?: number }) {
   const c = CHM[n];
+  const [bad, setBad] = useState(false);
+  const src = IMG[n] || (!bad && gwImg(n));
   return (
     <span className={cn("av", c && "el-" + c.e)} style={{ ["--s" as string]: s + "px" }} aria-hidden="true">
-      {IMG[n] ? <img alt="" src={IMG[n]} /> : ini(n)}
+      {src ? <img alt="" src={src} loading="lazy" referrerPolicy="no-referrer" onError={() => setBad(true)} /> : ini(n)}
     </span>
   );
 }
@@ -283,11 +287,79 @@ export function SysMini({ n, role }: { n: string; role: BuildRole }) {
   );
 }
 
-/** Recommended potentials from sources, or the system pick when there are none */
+/** One build from gachawiki: core cards, then cards with their level, then general cards */
+function GwChips({ n, u }: { n: string; u: GwUse }) {
+  const chip = (p: string, lv: string, common?: boolean) => (
+    <span key={p} className={cn("wc t" + (potType(n, p) || 0), common && "gen")}>
+      <ThumbIf k={"p:" + p} label={p} />
+      <b>{lv}</b>
+      {p}
+      {common ? " · การ์ดทั่วไป" : ""}
+    </span>
+  );
+  return (
+    <div className="wcs">
+      {u.b.core.map((p) => chip(p, "แกน"))}
+      {u.b.cards.map(([p, lv]) => chip(p, "Lv " + lv))}
+      {u.b.common.map(([p, lv]) => chip(p, "Lv " + lv, true))}
+    </div>
+  );
+}
+
+const roleTh = (r: BuildRole) => (r === "Main" ? "ตัวหลัก" : "ซัพ");
+
+/** Builds from gachawiki: the in-game System Presets, then community posts (folded) */
+export function GwPots({ n, role }: { n: string; role?: BuildRole }) {
+  const fit = (L: GwUse[]) => (role && L.some((x) => x.role === role) ? L.filter((x) => x.role === role) : L);
+  const pre = fit(presetBuilds(n));
+  const com = fit(communityBuilds(n));
+  if (!pre.length && !com.length) return null;
+  return (
+    <div className="gwp">
+      <div className="small">
+        จาก{" "}
+        <a href={GW.url} target="_blank" rel="noreferrer">
+          gachawiki
+        </a>{" "}
+        (อ่านเมื่อ 8 ธ.ค. 2026)
+      </div>
+      <ul className="plist">
+        {pre.map((u, i) => (
+          <li key={"p" + i}>
+            <b>System Preset ในเกม</b> <span className="small">({roleTh(u.role)} · ทีม {u.team.join(", ")})</span>
+            <GwChips n={n} u={u} />
+          </li>
+        ))}
+      </ul>
+      {com.length > 0 && (
+        <details className="gwc">
+          <summary>บิลด์จากชุมชน ({com.length})</summary>
+          <ul className="plist">
+            {com.map((u, i) => (
+              <li key={"c" + i}>
+                <b>
+                  <a href={GW.url + u.c!.u} target="_blank" rel="noreferrer" lang="en">
+                    {u.c!.lang} {u.c!.d} · {u.c!.title}
+                  </a>
+                </b>{" "}
+                <span className="small">({roleTh(u.role)} · ทีม {u.team.join(", ")})</span>
+                <GwChips n={n} u={u} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
+  );
+}
+
+/** Recommended potentials from sources: the page's own list, then gachawiki. The system pick only when no source has any */
 export function Pots({ n, role }: { n: string; role?: BuildRole }) {
   const L = POT[n];
-  if (!L) return <SysMini n={n} role={role || "Main"} />;
+  const gw = presetBuilds(n).length + communityBuilds(n).length > 0;
+  if (!L) return gw ? <GwPots n={n} role={role} /> : <SysMini n={n} role={role || "Main"} />;
   return (
+    <>
     <ul className="plist">
       {L.map((x) => (
         <li key={x.l}>
@@ -309,6 +381,8 @@ export function Pots({ n, role }: { n: string; role?: BuildRole }) {
         </li>
       ))}
     </ul>
+    <GwPots n={n} role={role} />
+    </>
   );
 }
 

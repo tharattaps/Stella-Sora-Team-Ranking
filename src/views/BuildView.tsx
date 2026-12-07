@@ -1,6 +1,6 @@
 import { CH } from "@/data/characters";
 import { BUILDS, INFO, TAGN } from "@/data/builds";
-import { TEAMS } from "@/data/teams";
+import { TEAMS } from "@/data/allTeams";
 import { WIKI } from "@/data/wiki";
 import { ROLEN } from "@/data/skills";
 import type { Build, BuildRole } from "@/data/types";

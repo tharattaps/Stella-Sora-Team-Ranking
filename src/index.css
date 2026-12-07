@@ -173,7 +173,13 @@ svg.lucide { flex: none; }
   .wcs { display: flex; flex-wrap: wrap; gap: 4px 4px; margin-top: 4px; }
   .wc { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 6px; color: #fff; line-height: 1.35; }
   .wc.t1 { background: #e0478f; } .wc.t2 { background: #7c4ddb; } .wc.t3 { background: #d98a0b; }
+  .wc.t0 { background: #6b6475; }
+  .wc.gen { opacity: .85; }
   .wc.rec { box-shadow: 0 0 0 2px var(--ink); }
+  .gwp { margin-top: 8px; }
+  .gwc > summary { cursor: pointer; padding: 8px 0; font: 500 14px "Kanit", sans-serif; }
+  .srcl { margin: 0 0 12px; padding-left: 20px; }
+  .srcl li { margin: 2px 0; }
   .wc .th { width: 20px; height: 20px; border-radius: 4px; font-size: 9px; }
 
   .wp { margin-top: 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); }

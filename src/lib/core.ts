@@ -1,6 +1,7 @@
 // Rules ported one to one from the original artifact script. Text and thresholds are unchanged.
 import { CH, ELS } from "../data/characters";
-import { TEAMS, ALT, POT, BOARD } from "../data/teams";
+import { ALT, POT, BOARD } from "../data/teams";
+import { TEAMS } from "../data/allTeams";
 import { WIKI } from "../data/wiki";
 import { CLS } from "../data/skills";
 import { BUILDS } from "../data/builds";

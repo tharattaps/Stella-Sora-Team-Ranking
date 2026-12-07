@@ -1,5 +1,5 @@
 import { CH, NOTE, ODD, PGRAW } from "@/data/characters";
-import { TEAMS } from "@/data/teams";
+import { TEAMS } from "@/data/allTeams";
 import { CHM, elIdx, elOk, qOk, tierRank, tierTxt } from "@/lib/core";
 import { IMG, goChar, requestUpload, setImage, st } from "@/lib/store";
 import { Avatar, EditBar, OwnToggle, Pots, SkillBox, Stars, WikiPots } from "@/components/common";

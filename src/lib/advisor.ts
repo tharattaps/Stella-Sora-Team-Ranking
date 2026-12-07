@@ -1,7 +1,7 @@
 // Team advisor: scores a hand-picked trio with the page's own rules and suggests a better order or member.
 // Everything here is a SYSTEM RULE (not from a source) and the UI must label it that way.
 import { CH } from "../data/characters";
-import { TEAMS } from "../data/teams";
+import { TEAMS } from "../data/allTeams";
 import type { Character } from "../data/types";
 import { CHM, own, tierRank } from "./core";
 import { st } from "./store";

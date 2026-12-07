@@ -22,6 +22,8 @@ export interface Team {
   s: string;
   note: string;
   board?: string;
+  /** source posts: [label, url] */
+  links?: [string, string][];
 }
 
 /** Recommended potentials found on the web (names only, no grade) */

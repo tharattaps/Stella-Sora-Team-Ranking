@@ -201,7 +201,20 @@ export function TeamBox({ t, m, k, id, sys, defaultOpen }: { t: Team; m: string[
             <Rule /> ตัวหลักคนนี้ + ซัพธาตุเดียวกัน 2 ตัว เลือก Support/Versatile ก่อน แล้วเรียงตาม Tier แหล่งไม่ได้แนะนำทีมนี้ การ์ดระบบเลือกจากคำอธิบายในวิกิ
           </p>
         ) : (
-          t.note && <p className="tnote">{t.note}</p>
+          <>
+            {t.note && <p className="tnote">{t.note}</p>}
+            {t.links && (
+              <ul className="tnote srcl">
+                {t.links.map(([l, u]) => (
+                  <li key={u}>
+                    <a href={u} target="_blank" rel="noreferrer">
+                      {l}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
         )}
         <TeamBody t={t} m={m} same={same} />
       </div>

@@ -1,6 +1,6 @@
 import { CHM, elOk, fillTeam, onlyOwn, qOk, sysTeams, tierRank } from "@/lib/core";
 import { ELS, ELTH } from "@/data/characters";
-import { TEAMS } from "@/data/teams";
+import { TEAMS } from "@/data/allTeams";
 import { OwnBar } from "@/components/common";
 import { TeamBox, TeamPicker } from "@/components/team";
 

@@ -40,6 +40,8 @@ export interface State {
   sq?: { k: string; i: number; d: number };
   gopen?: string;
   theme?: Theme;
+  /** interface language; Thai is the source, English is a translation layer */
+  lang?: "th" | "en";
 }
 
 const KEY = "ss-rank2";

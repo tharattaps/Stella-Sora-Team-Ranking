@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+import { applyLang } from "@/i18n/translate";
 import { Monitor, Moon, Search, Sun } from "lucide-react";
 import { CH, ELS, ELTH } from "@/data/characters";
 import { useStore, update, type Theme, type View } from "@/lib/store";
@@ -77,14 +78,23 @@ export default function App() {
     if (theme === "system") r.removeAttribute("data-theme");
     else r.setAttribute("data-theme", theme);
   }, [theme]);
+  const lang = st.lang === "en" ? "en" : "th";
+  useLayoutEffect(() => applyLang(lang, document.getElementById("root")!), [lang]);
   const Body = VIEWS[st.view] || TeamsView;
 
   return (
-    <Tabs value={st.view} onValueChange={(v) => update((s) => void (s.view = v as View))} activationMode="manual">
+    <Tabs key={lang} value={st.view} onValueChange={(v) => update((s) => void (s.view = v as View))} activationMode="manual">
       <header className="band top">
         <div className="wrap">
           <div className="toprow">
             <h1>Stella Sora Team Ranking</h1>
+            <div className="theme lang" role="group" aria-label="ภาษา / Language">
+              {(["th", "en"] as const).map((k) => (
+                <button key={k} lang={k} aria-pressed={lang === k} onClick={() => update((s) => void (s.lang = k))}>
+                  {k === "th" ? "ไทย" : "EN"}
+                </button>
+              ))}
+            </div>
             <div className="theme" role="group" aria-label="ธีม">
               {THEMES.map(([k, label, Icon]) => (
                 <button key={k} aria-pressed={theme === k} aria-label={label} title={label} onClick={() => update((s) => void (s.theme = k))}>
@@ -97,7 +107,7 @@ export default function App() {
             ทีมแนะนำ ตัวละคร และ Tier ครบทุกธาตุ เลือกธาตุเพื่อกรอง ใช้อันดับจาก Pocket Gamer (6 ธ.ค. 2026) ส่วนตัวที่ไม่มีในแหล่งนั้นใช้ของ Kaiden.gg
           </p>
           <div className="els" role="group" aria-label="กรองธาตุ">
-            {[["all", "ทุกธาตุ"] as const, ...ELS.map((e) => [e, `${e} (${ELTH[e]})`] as const)].map(([k, l]) => (
+            {[["all", "ทุกธาตุ"] as const, ...ELS.map((e) => [e, lang === "en" ? e : `${e} (${ELTH[e]})`] as const)].map(([k, l]) => (
               <button key={k} className={"el el-" + k} aria-pressed={st.el === k} onClick={() => update((s) => void (s.el = k))}>
                 {k !== "all" && <span className="dot" />}
                 {l}

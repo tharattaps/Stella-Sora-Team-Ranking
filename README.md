@@ -1,7 +1,9 @@
 # Stella Sora Team Ranking
 
+**Use it online:** https://tharattaps.github.io/stella-sora/
+
 React port of the Stella Sora Team Ranking artifact (`reference/artifact-original.html`).
-Thai UI, English skill text as on the Stella Sora Wiki.
+Thai UI with an English switch (ไทย / EN in the header). English skill text as on the Stella Sora Wiki.
 
 **Stack:** Vite + React 19 + TypeScript + Tailwind CSS v4 + shadcn/ui (Radix Tabs), lucide icons.
 
@@ -9,7 +11,22 @@ Thai UI, English skill text as on the Stella Sora Wiki.
 npm install
 npm run dev      # http://localhost:5173
 npm run build
+npm run deploy   # build and publish dist/ to the gh-pages branch (GitHub Pages)
 ```
+
+Run it locally without Node: download `dist/` from the `gh-pages` branch and serve the folder with any static server.
+
+## English
+
+Thai is the source text everywhere; data files are not edited. `src/i18n/en.dict.json` maps each Thai text to English,
+and `src/i18n/translate.ts` swaps rendered text when EN is picked (whole text first, `#` for numbers, a few name
+patterns, then known phrases). After changing Thai text, list what still needs an English entry with:
+
+```
+node tools/thai-strings.mjs --missing
+```
+
+In dev, `window.__i18nMiss` lists texts that fell back to phrase matching and could use a full entry.
 
 ## Layout
 

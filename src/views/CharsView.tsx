@@ -58,7 +58,7 @@ export function CharsView() {
   );
 }
 
-const TIERCOL: Record<string, string> = { S: "#7c3aed", A: "#b45309", B: "#2563eb" };
+const TIERCOL: Record<string, string> = { S: "#7c3aed", A: "#d97706", B: "#2563eb" };
 
 export function TierView() {
   const nm = (n: string, i: number) => {

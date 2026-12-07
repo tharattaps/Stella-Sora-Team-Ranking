@@ -15,7 +15,7 @@ import FOOTER_HTML from "@/data/footer.html?raw";
 
 const TABS: [View, string][] = [
   ["teams", "ทีมแนะนำ"],
-  ["chars", "ตัวละคร"],
+  ["chars", "Trekker"],
   ["tier", "Tier list"],
   ["mine", "ตัวที่ฉันมี"],
   ["boss", "ไกด์ตีบอส"],
@@ -40,27 +40,27 @@ const VIEWS: Record<View, () => React.JSX.Element> = {
 function hintFor(view: View, bv?: string): string {
   switch (view) {
     case "teams":
-      return "ทีมจากแหล่ง เรียงตาม Tier ของตัวหลัก (Pocket Gamer แล้วต่อด้วย Kaiden.gg) ต่อด้วยทีมที่ระบบจัดเพิ่มให้ตัวละครทุกตัวได้เป็นตัวหลัก · กดที่ทีมเพื่อดูการ์ด";
+      return "ทีมจากแหล่ง เรียงตาม Tier ของตัวหลัก (Pocket Gamer แล้วต่อด้วย Kaiden.gg) ต่อด้วยทีมที่ระบบจัดเพิ่มให้ Trekker ทุกตัวได้เป็นตัวหลัก · กดที่ทีมเพื่อดูการ์ด";
     case "chars":
-      return "ตัวละครทั้งหมด " + CH.length + " ตัว ไม่มีเกรดหรือเลเวลการ์ด ยกเว้น 5 ตัวที่อยู่ในภาพไกด์ (ดูในแท็บทีมแนะนำ)";
+      return "Trekker ทั้งหมด " + CH.length + " ตัว ไม่มีเกรดหรือเลเวลการ์ด ยกเว้น 5 ตัวที่อยู่ในภาพไกด์ (ดูในแท็บทีมแนะนำ)";
     case "tier":
-      return "รายชื่อตาม Pocket Gamer (6 ธ.ค. 2026) คงทุกชื่อไว้ตามแหล่ง กรอบเส้นประคือชื่อที่ไม่ใช่ตัวละครหรือสะกดต่างไป";
+      return "รายชื่อตาม Pocket Gamer (6 ธ.ค. 2026) คงทุกชื่อไว้ตามแหล่ง กรอบเส้นประคือชื่อที่ไม่ใช่ Trekker หรือสะกดต่างไป";
     case "mine":
-      return "กดเลือกตัวที่คุณมี ระบบจะจำไว้ในเบราว์เซอร์นี้ อัปโหลดรูปได้ในแท็บตัวละคร รูปเก็บไว้ในเบราว์เซอร์นี้เท่านั้น";
+      return "กดเลือกตัวที่คุณมี ระบบจะจำไว้ในเบราว์เซอร์นี้ อัปโหลดรูปได้ในแท็บ Trekker รูปเก็บไว้ในเบราว์เซอร์นี้เท่านั้น";
     case "boss":
-      return "บอสทุกรอบที่มีข้อมูล และบิลด์ที่ตรงจุดอ่อนธาตุ · ผมรับประกันผลคะแนนหรือดาวไม่ได้ ผลขึ้นกับตัวละครและ Disc ในบัญชีคุณ";
+      return "บอสทุกรอบที่มีข้อมูล และบิลด์ที่ตรงจุดอ่อนธาตุ · ผมรับประกันผลคะแนนหรือดาวไม่ได้ ผลขึ้นกับ Trekker และ Disc ในบัญชีคุณ";
     case "build":
       return bv === "tb"
         ? "เลือกตัวหลักและซัพเอง แล้วดูบิลด์ การ์ด Emblem Disc และบอสที่เหมาะ"
         : bv === "com"
           ? "บิลด์จากเอกสารชุมชน มี Emblem ลำดับอัปสกิล และ Disc ที่แนะนำ ส่วนลำดับการ์ด Potential ในต้นฉบับเป็นรูปภาพ จึงใส่ได้เฉพาะชื่อการ์ดที่มีในข้อความ"
-          : 'บิลด์ของตัวละครทุกตัว ระบบเลือกจากคำอธิบายบิลด์และการ์ดในวิกิ ตัวที่คุณกด "มีแล้ว" จะขึ้นก่อน';
+          : 'บิลด์ของ Trekker ทุกตัว ระบบเลือกจากคำอธิบายบิลด์และการ์ดในวิกิ ตัวที่คุณกด "มีแล้ว" จะขึ้นก่อน';
     case "disc":
       return "Disc ทั้งหมดจาก stelladb · ป้ายสีบอกวิธีได้ เฉพาะ Disc ที่ผมหาแหล่งยืนยันได้";
     case "calc":
       return "จัดทีมเองแล้วให้ระบบช่วยคิดว่าควรจัดยังไง พร้อมดาเมจของทีม ระบบคิดจากตัวคูณสกิล (เลเวลสกิล 10) และค่าการ์ด Lv1–6 ในวิกิ รวมกับค่าความถี่ที่สมมติไว้ ยังไม่ได้ทดสอบในเกมจริง";
     case "sheet":
-      return 'ตัวละครครบทุกตัว · Kaede, Leafia, Karin คำนวณจากโมเดลในแท็บ "ไกด์ระบบคิดเอง" (ดาเมจเป็นเท่าของ ATK ใน 60 วิ) ตัวอื่นระบบอ่านคำอธิบายบิลด์และการ์ด จึงไม่มีตัวเลขดาเมจ';
+      return 'Trekker ครบทุกตัว · Kaede, Leafia, Karin คำนวณจากโมเดลในแท็บ "ไกด์ระบบคิดเอง" (ดาเมจเป็นเท่าของ ATK ใน 60 วิ) ตัวอื่นระบบอ่านคำอธิบายบิลด์และการ์ด จึงไม่มีตัวเลขดาเมจ';
   }
 }
 
@@ -104,7 +104,7 @@ export default function App() {
             </div>
           </div>
           <p>
-            ทีมแนะนำ ตัวละคร และ Tier ครบทุกธาตุ เลือกธาตุเพื่อกรอง ใช้อันดับจาก Pocket Gamer (6 ธ.ค. 2026) ส่วนตัวที่ไม่มีในแหล่งนั้นใช้ของ Kaiden.gg
+            ทีมแนะนำ Trekker และ Tier ครบทุกธาตุ เลือกธาตุเพื่อกรอง ใช้อันดับจาก Pocket Gamer (6 ธ.ค. 2026) ส่วนตัวที่ไม่มีในแหล่งนั้นใช้ของ Kaiden.gg
           </p>
           <div className="els" role="group" aria-label="กรองธาตุ">
             {[["all", "ทุกธาตุ"] as const, ...ELS.map((e) => [e, lang === "en" ? e : `${e} (${ELTH[e]})`] as const)].map(([k, l]) => (
@@ -132,7 +132,7 @@ export default function App() {
             </p>
             <label className="search">
               <Search size={18} strokeWidth={1.75} />
-              <input type="search" placeholder="ค้นหาชื่อตัวละคร" aria-label="ค้นหาชื่อตัวละคร" value={st.q} onChange={(e) => update((s) => void (s.q = e.target.value))} />
+              <input type="search" placeholder="ค้นหาชื่อ Trekker" aria-label="ค้นหาชื่อ Trekker" value={st.q} onChange={(e) => update((s) => void (s.q = e.target.value))} />
             </label>
           </div>
           <TabsContent value={st.view} className={st.edit ? "edit" : undefined} forceMount>
@@ -145,7 +145,7 @@ export default function App() {
 
       <footer className="band src">
         <div className="wrap">
-          <p>การ์ดที่มีเกรด Disc และ Emblem: ภาพไกด์ของ @Maygi (youtube.com/@Maygi) ภาพตัวละครโดย @mumumo6</p>
+          <p>การ์ดที่มีเกรด Disc และ Emblem: ภาพไกด์ของ @Maygi (youtube.com/@Maygi) ภาพ Trekker โดย @mumumo6</p>
           <FooterLinks />
         </div>
       </footer>

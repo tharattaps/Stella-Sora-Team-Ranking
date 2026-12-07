@@ -283,7 +283,7 @@ export function MineView() {
             </button>
           ))
         ) : (
-          <span className="none">ไม่พบตัวละคร</span>
+          <span className="none">ไม่พบ Trekker</span>
         )}
       </div>
       <div className="modes" role="group" aria-label="วิธีจัดทีม">
@@ -294,7 +294,7 @@ export function MineView() {
         ))}
       </div>
       {!st.owned.length && st.mode !== "custom" ? (
-        <p className="none">ยังไม่ได้เลือกตัวที่มี กดที่ตัวละครด้านบนก่อน</p>
+        <p className="none">ยังไม่ได้เลือกตัวที่มี กดที่ Trekker ด้านบนก่อน</p>
       ) : st.mode === "auto" ? (
         <AutoMode />
       ) : st.mode === "main" ? (

@@ -51,7 +51,7 @@ export function SheetView() {
       </div>
       <div className="mtabs">
         <label className="small">
-          ตัวละคร
+          Trekker
           <select className="select" value={f} onChange={(e) => update((s) => void (s.shc = e.target.value))}>
             {names.map((c) => (
               <option key={c} value={c}>

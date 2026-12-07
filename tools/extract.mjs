@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
+import { trekker } from "./trekker.mjs";
 const [,, htmlPath, dataDir, outDir] = process.argv;
 const lines = fs.readFileSync(htmlPath, "utf8").replace(/\r/g, "").split("\n");
 const idx = (re, from = 0) => { for (let i = from; i < lines.length; i++) if (re.test(lines[i])) return i; throw new Error("not found " + re); };
@@ -48,7 +49,7 @@ const files = {
     `export const CUR: Record<BossMode, string> = ${J(D.CUR)};\nexport const CURNOTE: Partial<Record<BossMode, string>> = ${J(D.CURNOTE)};\n`,
   "calcParams.ts": `/** Calculator assumptions: [key, Thai label, default]. Defaults are ASSUMPTIONS the viewer can edit. */\nexport type Param = [string, string, number];\nexport const CP: Record<string, Record<"Main" | "Support", Param[]>> = ${J(D.CP)};\nexport const CPG: Param[] = ${J(D.CPG)};\n`,
 };
-for (const [f, src] of Object.entries(files)) fs.writeFileSync(path.join(outDir, f), head + src);
+for (const [f, src] of Object.entries(files)) fs.writeFileSync(path.join(outDir, f), head + trekker(src));
 console.log("sample BOSSBB[0]", JSON.stringify(D.BOSSBB[0]), "CATA[0]", JSON.stringify(D.CATA[0]), "DISCALL[12]", JSON.stringify(D.DISCALL[12]));
 console.log("TEAM[0]", JSON.stringify(D.TEAMS[0]), "BUILD keys", Object.keys(D.BUILDS[0]), "member keys", Object.keys(D.BUILDS[0].team[0]));
 console.log("extra build keys", [...new Set(D.BUILDS.flatMap(b => Object.keys(b)))]);

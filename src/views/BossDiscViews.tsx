@@ -95,7 +95,7 @@ export function BossView() {
               {fc.length > 0 && (
                 <>
                   <div className="small" style={{ marginTop: 8 }}>
-                    ตัวละครธาตุที่ตรง{st.owned.length ? " (ตัวที่คุณมีขึ้นก่อน)" : ""} กดเพื่อดูบิลด์ระบบ
+                    Trekker ธาตุที่ตรง{st.owned.length ? " (ตัวที่คุณมีขึ้นก่อน)" : ""} กดเพื่อดูบิลด์ระบบ
                   </div>
                   <div className="pick">
                     {fc.map((c) => (

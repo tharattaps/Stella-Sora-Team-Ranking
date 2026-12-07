@@ -1,6 +1,6 @@
 # Stella Sora Team Ranking
 
-**Use it online:** https://tharattaps.github.io/stella-sora/
+**Use it online:** https://tharattaps.github.io/Stella-Sora-Team-Ranking/
 
 React port of the Stella Sora Team Ranking artifact (`reference/artifact-original.html`).
 Thai UI with an English switch (ไทย / EN in the header). English skill text as on the Stella Sora Wiki.

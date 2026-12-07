@@ -186,7 +186,7 @@ function SysBuildView() {
           : `ยังไม่ได้เลือกตัวที่มี กด "ฉันมีตัวนี้" ในการ์ดแต่ละตัว หรือไปที่แท็บตัวที่ฉันมี แล้วตัวที่มีจะขึ้นก่อน`}{" "}
         · Kaede, Leafia, Karin ใช้เครื่องคิดดาเมจ ตัวอื่นระบบอ่านคำอธิบาย (จะเพิ่มการคำนวณทีละตัว)
       </p>
-      {L.length ? L.map((c) => <CharGuide key={c.n + ":" + nav.n} n={c.n} open={c.n === op} />) : <p className="none">ไม่พบตัวละคร</p>}
+      {L.length ? L.map((c) => <CharGuide key={c.n + ":" + nav.n} n={c.n} open={c.n === op} />) : <p className="none">ไม่พบ Trekker</p>}
     </>
   );
 }
@@ -343,7 +343,7 @@ function ComBuildView() {
       {L.length ? (
         L.map((b, i) => <BuildCard key={b.id + ":" + nav.n} b={b} open={target ? b.id === target : i === 0} />)
       ) : onlyOwn() ? (
-        <p className="none">ไม่มีบิลด์ชุมชนที่คุณมีตัวครบทุกตัว ลองแท็บ "ทุกตัวละคร" หรือ "จัดทีมเอง"</p>
+        <p className="none">ไม่มีบิลด์ชุมชนที่คุณมีตัวครบทุกตัว ลองแท็บ "ทุก Trekker" หรือ "จัดทีมเอง"</p>
       ) : (
         <p className="none">ไม่พบบิลด์</p>
       )}
@@ -357,7 +357,7 @@ export function BuildView() {
     <>
       <EditBar />
       <div className="mtabs" role="group" aria-label="มุมมองบิลด์">
-        <button className="chip" aria-pressed={bv === "sys"} onClick={() => update((s) => void (s.bv = "sys"))}>ทุกตัวละคร {CH.length} ตัว (ระบบแนะนำ)</button>
+        <button className="chip" aria-pressed={bv === "sys"} onClick={() => update((s) => void (s.bv = "sys"))}>ทุก Trekker {CH.length} ตัว (ระบบแนะนำ)</button>
         <button className="chip" aria-pressed={bv === "tb"} onClick={() => update((s) => void (s.bv = "tb"))}>จัดทีมเอง (เลือกตัวหลักและซัพ)</button>
         <button className="chip" aria-pressed={bv === "com"} onClick={() => update((s) => void (s.bv = "com"))}>บิลด์จากชุมชน {BUILDS.length} บิลด์</button>
       </div>

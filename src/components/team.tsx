@@ -258,7 +258,7 @@ export function TeamPicker() {
           <div>
             <b className="who" style={{ font: '500 18px "Kanit", sans-serif' }}>จัดทีมเอง</b>
             <div className="small">
-              เลือกตัวละคร 3 ตัวและตำแหน่งเอง แล้วดูการ์ด Disc และ Emblem ในที่เดียว{st.owned.length ? " (รายชื่อมีเฉพาะตัวที่คุณมี)" : ""}
+              เลือก Trekker 3 ตัวและตำแหน่งเอง แล้วดูการ์ด Disc และ Emblem ในที่เดียว{st.owned.length ? " (รายชื่อมีเฉพาะตัวที่คุณมี)" : ""}
             </div>
           </div>
           <OpenHint label="เปิด/ปิด" />

@@ -52,7 +52,7 @@ export function CharsView() {
           })}
         </div>
       ) : (
-        <p className="none">ไม่พบตัวละคร</p>
+        <p className="none">ไม่พบ Trekker</p>
       )}
     </>
   );

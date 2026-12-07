@@ -431,8 +431,8 @@ export const PGRAW: Record<string, string[]> = {
  ]
 };
 export const ODD: Record<string, string> = {
- "Skill": "ไม่ใช่ชื่อตัวละคร (คงไว้ตามแหล่ง)",
- "Ignis Disc: Snowy Night Surprise": "เป็น Disc ไม่ใช่ตัวละคร (คงไว้ตามแหล่ง)",
+ "Skill": "ไม่ใช่ชื่อ Trekker (คงไว้ตามแหล่ง)",
+ "Ignis Disc: Snowy Night Surprise": "เป็น Disc ไม่ใช่ Trekker (คงไว้ตามแหล่ง)",
  "Kaeda": "น่าจะหมายถึง Kaede (Ignis)",
  "Olympia": "ในเว็บทางการเป็นชื่อบอส ไม่ใช่ Trekker",
  "Coppelius": "ในเว็บทางการเป็นชื่อบอส ไม่ใช่ Trekker"

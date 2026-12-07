@@ -111,7 +111,7 @@ export function AdvisorView() {
   const dup = new Set(picked).size < picked.length;
 
   let body: React.ReactNode = null;
-  if (!picked.length) body = <p className="none">เลือกตัวละครอย่างน้อย 1 ตัว ระบบจะเติมช่องที่เหลือและบอกว่าควรจัดยังไง</p>;
+  if (!picked.length) body = <p className="none">เลือก Trekker อย่างน้อย 1 ตัว ระบบจะเติมช่องที่เหลือและบอกว่าควรจัดยังไง</p>;
   else if (dup) body = <p className="warn">เลือกตัวซ้ำกัน</p>;
   else {
     const filled = picked.length < 3 ? complete(tb) : tb;
@@ -189,7 +189,7 @@ export function AdvisorView() {
     <section className="advisor">
       <h2 className="elh" style={{ ["--el" as string]: "var(--pink)", marginTop: 0 }}>ผู้ช่วยจัดทีม</h2>
       <p className="note2">
-        เลือกตัวละครและตำแหน่งเอง ระบบจะให้คะแนนทีม บอกว่าควรสลับตัวหลักไหม และตัวไหนเปลี่ยนแล้วดีขึ้น · <Rule /> ตัวหลัก Vanguard +3 Versatile +2 Support 0 · ซัพ Support +3 Versatile +2 Vanguard +1 · Tier S +3 A +2 B +1 (มีแค่ใน Kaiden.gg +2) · ธาตุเดียวกันทั้งทีม +4 ต่างธาตุ −3 ต่อตัว · ตรงกับทีมจากแหล่ง +5 · คะแนนนี้ไม่ได้วัดดาเมจ ดาเมจของทีมแยกไว้อีกส่วน
+        เลือก Trekker และตำแหน่งเอง ระบบจะให้คะแนนทีม บอกว่าควรสลับตัวหลักไหม และตัวไหนเปลี่ยนแล้วดีขึ้น · <Rule /> ตัวหลัก Vanguard +3 Versatile +2 Support 0 · ซัพ Support +3 Versatile +2 Vanguard +1 · Tier S +3 A +2 B +1 (มีแค่ใน Kaiden.gg +2) · ธาตุเดียวกันทั้งทีม +4 ต่างธาตุ −3 ต่อตัว · ตรงกับทีมจากแหล่ง +5 · คะแนนนี้ไม่ได้วัดดาเมจ ดาเมจของทีมแยกไว้อีกส่วน
       </p>
       <div className="mtabs" role="group" aria-label="โหมดศัตรู">
         <button className="chip" aria-pressed={single} onClick={() => update((s) => void (s.gm = "boss"))}>บอสตัวเดียว (Boss Blitz / Finale)</button>

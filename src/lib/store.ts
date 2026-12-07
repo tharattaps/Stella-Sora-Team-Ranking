@@ -33,6 +33,8 @@ export interface State {
   cm?: "boss" | "multi";
   cP?: Record<string, CalcParams>;
   cL?: Record<string, CalcLevels>;
+  /** team damage estimate assumptions */
+  ef?: Record<string, number>;
   sh?: "sum" | "cards" | "par";
   shc?: string;
   sq?: { k: string; i: number; d: number };

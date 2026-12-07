@@ -1,13 +1,14 @@
-import { ArrowRight, Calculator } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CH } from "@/data/characters";
 import { WIKI } from "@/data/wiki";
 import type { BuildRole } from "@/data/types";
 import { bestOrder, scoreTeam, sourceTeamsFor, swaps, type Swap, type TeamScore } from "@/lib/advisor";
-import { CALC, CCH, CHM, bossFit, isSingle, own, sysPick, tierTxt } from "@/lib/core";
+import { CHM, bossFit, isSingle, own, sysPick, tierTxt } from "@/lib/core";
 import { goChar, st, update } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Rule, Slot } from "@/components/common";
 import { SLOTS, TbSelects } from "@/components/team";
+import { TeamDamage } from "./TeamDamage";
 
 const setTeam = (m: string[]) => update((s) => void (s.tb = [...m]));
 
@@ -95,22 +96,6 @@ function MemberBuilds({ m }: { m: string[] }) {
             <p className="small" style={{ margin: "4px 0 8px" }}>{p.why}</p>
             <div className="bar2" style={{ margin: 0 }}>
               <button className="mini" onClick={() => goChar(n)}>ดูการ์ด Emblem และ Disc</button>
-              {CALC[n] && (
-                <button
-                  className="mini"
-                  onClick={() => {
-                    update((s) => {
-                      s.cc = n;
-                      s.cr = r;
-                      s.cm = single ? "boss" : "multi";
-                    });
-                    document.getElementById("calc")?.scrollIntoView({ block: "start" });
-                  }}
-                >
-                  <Calculator size={16} strokeWidth={1.75} />
-                  คำนวณดาเมจในตำแหน่งนี้
-                </button>
-              )}
             </div>
           </div>
         );
@@ -164,6 +149,9 @@ export function AdvisorView() {
             )}
           </div>
 
+          <h3 className="sub">ดาเมจของทีมที่คุณจัด ({single ? "บอสตัวเดียว" : "ศัตรูหลายตัว"})</h3>
+          <TeamDamage m={filled} alt={bo.total > cur.total ? bo.m : undefined} single={single} />
+
           <h3 className="sub">ตัวที่เปลี่ยนแล้วทีมดีขึ้น</h3>
           {sw.owned.length ? sw.owned.map((x) => <SwapRow key={x.out + x.in} x={x} />) : <p className="none">{st.owned.length ? "ไม่มีตัวที่คุณมีที่ทำให้ทีมดีขึ้น" : "ทีมนี้ได้คะแนนสูงสุดแล้วตามกฎของระบบ"}</p>}
           {sw.pull.length > 0 && (
@@ -201,7 +189,7 @@ export function AdvisorView() {
     <section className="advisor">
       <h2 className="elh" style={{ ["--el" as string]: "var(--pink)", marginTop: 0 }}>ผู้ช่วยจัดทีม</h2>
       <p className="note2">
-        เลือกตัวละครและตำแหน่งเอง ระบบจะให้คะแนนทีม บอกว่าควรสลับตัวหลักไหม และตัวไหนเปลี่ยนแล้วดีขึ้น · <Rule /> ตัวหลัก Vanguard +3 Versatile +2 Support 0 · ซัพ Support +3 Versatile +2 Vanguard +1 · Tier S +3 A +2 B +1 (มีแค่ใน Kaiden.gg +2) · ธาตุเดียวกันทั้งทีม +4 ต่างธาตุ −3 ต่อตัว · ตรงกับทีมจากแหล่ง +5 · คะแนนนี้ไม่ได้วัดดาเมจจริง {CCH.join(", ")} ดูดาเมจได้ในเครื่องคิดด้านล่าง
+        เลือกตัวละครและตำแหน่งเอง ระบบจะให้คะแนนทีม บอกว่าควรสลับตัวหลักไหม และตัวไหนเปลี่ยนแล้วดีขึ้น · <Rule /> ตัวหลัก Vanguard +3 Versatile +2 Support 0 · ซัพ Support +3 Versatile +2 Vanguard +1 · Tier S +3 A +2 B +1 (มีแค่ใน Kaiden.gg +2) · ธาตุเดียวกันทั้งทีม +4 ต่างธาตุ −3 ต่อตัว · ตรงกับทีมจากแหล่ง +5 · คะแนนนี้ไม่ได้วัดดาเมจ ดาเมจของทีมแยกไว้อีกส่วน
       </p>
       <div className="mtabs" role="group" aria-label="โหมดศัตรู">
         <button className="chip" aria-pressed={single} onClick={() => update((s) => void (s.gm = "boss"))}>บอสตัวเดียว (Boss Blitz / Finale)</button>

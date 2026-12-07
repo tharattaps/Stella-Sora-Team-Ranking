@@ -305,22 +305,20 @@ export function pullList() {
 
 export const CCH = ["Kaede", "Leafia", "Karin"];
 
-export function cState() {
-  if (!st.cc || !CCH.includes(st.cc)) st.cc = "Kaede";
-  if (!st.cr || !["Main", "Support"].includes(st.cr)) st.cr = "Main";
-  if (!st.cm || !["boss", "multi"].includes(st.cm)) st.cm = "boss";
+/** Calculator state for one character in one role. Card levels start from the system guide and are remembered per ch|role. */
+export function calcState(ch: string, role: BuildRole, single: boolean) {
   st.cP = st.cP || {};
   st.cL = st.cL || {};
-  const k = st.cc + "|" + st.cr;
-  const P = Object.assign(defP(st.cc, st.cr), st.cP[k] || {});
+  const k = ch + "|" + role;
+  const P = Object.assign(defP(ch, role), st.cP[k] || {});
   if (!st.cL[k]) {
-    const g = sysGuide(st.cc, st.cr, P, st.cm === "boss");
+    const g = sysGuide(ch, role, P, single);
     const L: Record<string, number> = {};
     g.cards.forEach((c) => (L[c.n] = c.lvl));
     st.cL[k] = L;
     save();
   }
-  return { P, L: st.cL[k], k, cc: st.cc, cr: st.cr, single: st.cm === "boss" };
+  return { P, L: st.cL[k], k, cc: ch, cr: role, single };
 }
 
 export const fmt = (x: number) => (x >= 100 ? Math.round(x).toLocaleString("en-US") : x.toFixed(1));

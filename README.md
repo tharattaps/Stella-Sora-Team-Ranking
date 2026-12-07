@@ -1,6 +1,6 @@
 # Stella Sora Team Ranking
 
-**Use it online:** https://tharattaps.github.io/Stella-Sora-Team-Ranking/
+**Use it online:** https://stella-sora-team-ranking.github.io/ (also at https://tharattaps.github.io/Stella-Sora-Team-Ranking/)
 
 React port of the Stella Sora Team Ranking artifact (`reference/artifact-original.html`).
 Thai UI with an English switch (ไทย / EN in the header). English skill text as on the Stella Sora Wiki.
@@ -11,7 +11,7 @@ Thai UI with an English switch (ไทย / EN in the header). English skill tex
 npm install
 npm run dev      # http://localhost:5173
 npm run build
-npm run deploy   # build and publish dist/ to the gh-pages branch (GitHub Pages)
+npm run deploy   # build and publish dist/ to stella-sora-team-ranking.github.io and the gh-pages branch
 ```
 
 Run it locally without Node: download `dist/` from the `gh-pages` branch and serve the folder with any static server.

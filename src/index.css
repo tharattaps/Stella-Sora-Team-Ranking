@@ -184,7 +184,7 @@ svg.lucide { flex: none; }
 
   /* character grid */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
-  .ch { border: 1.5px solid var(--line); border-top: 4px solid var(--el); border-radius: var(--r-panel); padding: 12px 16px 16px; background: var(--card); }
+  .ch { border: 1.5px solid var(--line); box-shadow: inset 0 4px 0 var(--el); border-radius: var(--r-panel); padding: 16px 16px 16px; background: var(--card); }
   .ch h3 { font-size: 21px; }
   .ch .lab { font-size: 13px; color: var(--mute); margin-top: 12px; }
   .ch ul { margin: 4px 0 0; padding-left: 20px; font-size: 15px; }
@@ -244,7 +244,7 @@ svg.lucide { flex: none; }
   .ev { padding: 8px 12px; margin: 8px 0; background: var(--tealsoft); border-radius: 10px; font-size: 15px; }
 
   /* builds */
-  .bd { border: 1.5px solid var(--line); border-top: 4px solid var(--el); border-radius: var(--r-panel); margin-bottom: 16px; background: var(--card); overflow: hidden; scroll-margin-top: 16px; }
+  .bd { border: 1.5px solid var(--line); box-shadow: inset 0 4px 0 var(--el); border-radius: var(--r-panel); margin-bottom: 16px; background: var(--card); overflow: hidden; scroll-margin-top: 16px; }
   .bd > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
   .bd > summary h3 { font-size: 20px; }
   .bdin { padding: 0 16px 16px; border-top: 1px solid var(--line); }

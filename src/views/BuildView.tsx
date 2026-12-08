@@ -56,7 +56,7 @@ function RoleBlock({ n, r, single, label, embOnly }: { n: string; r: BuildRole; 
           <p className="small" style={{ margin: "0 0 8px" }}>{p.why}</p>
           <div className="wcs">
             {sysCards(n, r, p).map((x) => (
-              <LvChip key={x.n} x={x} />
+              <LvChip key={x.n} x={x} c={n} />
             ))}
           </div>
         </>

@@ -181,6 +181,8 @@ svg.lucide { flex: none; }
   .srcl { margin: 0 0 12px; padding-left: 20px; }
   .srcl li { margin: 2px 0; }
   .wc .th { width: 20px; height: 20px; border-radius: 4px; font-size: 9px; }
+  .wc .th.pi { width: 28px; height: 28px; margin: 2px 2px 2px -4px; border-radius: 6px; overflow: hidden; background: rgb(255 255 255 / .2); flex: none; }
+  .wc .th.pi img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .wp { margin-top: 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); }
   .wp > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px 12px; font-weight: 600; font-size: 14px; color: var(--teal); min-height: 40px; }

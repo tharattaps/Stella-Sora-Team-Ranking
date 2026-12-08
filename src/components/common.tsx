@@ -10,6 +10,7 @@ import type { BuildRole, DiscRef, GradedCard } from "@/data/types";
 import { IMG, nav, requestUpload, st, update } from "@/lib/store";
 import { CHM, embKind, embSplit, ini, isSingle, onlyOwn, own, potType, recSet, sysCards, sysPick, type LvCard } from "@/lib/core";
 import { cn } from "@/lib/utils";
+import { potIcon } from "@/data/potIcons";
 
 export const DEL: Record<string, string> = Object.fromEntries(DISCALL.map((d) => [d.n, d.e]));
 
@@ -55,8 +56,18 @@ export function Thumb({ k, label }: { k: string; label: string }) {
     </span>
   );
 }
-/** Thumbnail only when a picture exists or picture mode is on */
-export const ThumbIf = ({ k, label }: { k: string; label: string }) => (IMG[k] || st.edit ? <Thumb k={k} label={label} /> : null);
+/** Thumbnail when a picture exists or picture mode is on; potential cards ("p:" keys) fall back to their gachawiki card art */
+export function ThumbIf({ k, label, c }: { k: string; label: string; c?: string }) {
+  const [bad, setBad] = useState(false);
+  if (IMG[k] || st.edit) return <Thumb k={k} label={label} />;
+  const nm = k.slice(2);
+  const src = k.startsWith("p:") && !bad ? potIcon(nm, c) || potIcon(nm.replace(/\s+(?:Lv\.?\s*)?\d+\+?$/i, ""), c) : "";
+  return src ? (
+    <span className="th pi" aria-hidden="true">
+      <img alt="" src={src} loading="lazy" referrerPolicy="no-referrer" onError={() => setBad(true)} />
+    </span>
+  ) : null;
+}
 
 export const SrcTag = ({ n }: { n: string }) => (DSRC[n] ? <span className={"src2 s-" + DSRC[n]}>{SRCS[DSRC[n]]}</span> : null);
 
@@ -257,10 +268,10 @@ export function Board({ id }: { id: string }) {
 
 const TYN: Record<number, string> = { 1: "แกน", 2: "ม่วง", 3: "ส้ม" };
 
-export function LvChip({ x }: { x: LvCard }) {
+export function LvChip({ x, c }: { x: LvCard; c?: string }) {
   return (
     <span className={"wc t" + x.t} title={KN[x.k]}>
-      <ThumbIf k={"p:" + x.n} label={x.n} />
+      <ThumbIf k={"p:" + x.n} label={x.n} c={c} />
       <b>{x.lv === "แกน" ? "แกน" : "Lv " + x.lv}</b>
       {x.n}
       {x.k === "t" ? " · บัฟทีม" : x.k === "u" ? " · ไม่เพิ่มดาเมจ" : ""}
@@ -280,7 +291,7 @@ export function SysMini({ n, role }: { n: string; role: BuildRole }) {
       </div>
       <div className="wcs">
         {sysCards(n, role, p).map((x) => (
-          <LvChip key={x.n} x={x} />
+          <LvChip key={x.n} x={x} c={n} />
         ))}
       </div>
     </>
@@ -291,7 +302,7 @@ export function SysMini({ n, role }: { n: string; role: BuildRole }) {
 function GwChips({ n, u }: { n: string; u: GwUse }) {
   const chip = (p: string, lv: string, common?: boolean) => (
     <span key={p} className={cn("wc t" + (potType(n, p) || 0), common && "gen")}>
-      <ThumbIf k={"p:" + p} label={p} />
+      <ThumbIf k={"p:" + p} label={p} c={n} />
       <b>{lv}</b>
       {p}
       {common ? " · การ์ดทั่วไป" : ""}
@@ -369,6 +380,7 @@ export function Pots({ n, role }: { n: string; role?: BuildRole }) {
               const t = potType(n, p);
               return t ? (
                 <span key={p} className={"wc t" + t}>
+                  <ThumbIf k={"p:" + p} label={p} c={n} />
                   {p}
                 </span>
               ) : (
@@ -402,7 +414,7 @@ export function WikiPots({ c, open }: { c: string; open?: boolean }) {
           <div className="wcs">
             {b.p.map(([n, t]) => (
               <span key={n} className={cn("wc t" + t, rs.has(n) && "rec")} title={TYN[t] || ""}>
-                <ThumbIf k={"p:" + n} label={n} />
+                <ThumbIf k={"p:" + n} label={n} c={c} />
                 {rs.has(n) && <Star size={12} strokeWidth={2} fill="currentColor" aria-label="แนะนำในไกด์" />}
                 {n}
               </span>

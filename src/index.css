@@ -411,7 +411,7 @@ svg.lucide { flex: none; }
   .dps-m .ult { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; font-size: 14px; font-weight: 600; min-height: 32px; }
   .dps-m input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--teal); }
   .pots { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .pots li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 6px 8px 6px 12px; border-radius: var(--r-ctl); border-left: 4px solid; background: var(--tealsoft); }
+  .pots li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 4px 8px 4px 8px; border-radius: var(--r-ctl); border-left: 4px solid; background: var(--tealsoft); }
   .pots li.k1 { border-color: #e0478f; } .pots li.k2 { border-color: #7c4ddb; } .pots li.k3 { border-color: #d98a0b; }
   .pots li.off { opacity: .55; }
   .pots .gh { grid-column: 1 / -1; font-size: 12px; font-weight: 600; color: var(--mute); margin: 8px 0 0 -8px; }
@@ -434,9 +434,10 @@ svg.lucide { flex: none; }
   .ab-g .gh span { font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ab ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .ab li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 8px 4px 4px; border-radius: var(--r-ctl); background: var(--tealsoft); }
-  .ab .pc-img { width: 48px; height: 48px; border-radius: 8px; overflow: hidden; border: 2px solid; background: var(--line); display: block; }
-  .ab .pc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ab .pc-img.k1 { border-color: #e0478f; } .ab .pc-img.k2 { border-color: #7c4ddb; } .ab .pc-img.k3 { border-color: #d98a0b; }
+  .pc-img { width: 48px; height: 48px; border-radius: 8px; overflow: hidden; border: 2px solid; background: var(--line); display: block; }
+  .pc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pc-img.k1 { border-color: #e0478f; } .pc-img.k2 { border-color: #7c4ddb; } .pc-img.k3 { border-color: #d98a0b; }
+  .pots .pc-img { width: 40px; height: 40px; }
   .ab .nm { font-size: 14px; font-weight: 600; line-height: 1.3; }
   .ab .nm small { display: block; font-weight: 400; font-size: 12px; color: var(--mute); }
   .ab .nm small span + span::before { content: " · "; }

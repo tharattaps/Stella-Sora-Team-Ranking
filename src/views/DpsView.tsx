@@ -6,6 +6,7 @@ import { bestBuild, cardText, cardsFor, CATS, CAT_LABEL, DPS_DEF, teamDps, type 
 import { isSingle } from "@/lib/core";
 import { st, update, useStore } from "@/lib/store";
 import { Avatar, Rule } from "@/components/common";
+import { CardImg } from "@/components/CardImg";
 
 const NAMES = CH.map((c) => c.n).filter((n) => POTS[n]);
 const DEF_TEAM = ["Fuyuka", "Snowish Laru", "Flora"];
@@ -206,6 +207,7 @@ export default function DpsView() {
                   return (
                     <li key={r.key} className={"k" + r.c.k + (lv ? "" : " off")} title={cardText(r.c, lv || 6) + (e?.notes.length ? "\n\nระบบนับ: " + e.notes.join(" · ") : "")}>
                       {head && <span className="gh">{r.g === 2 ? "การ์ดทั่วไป (Generic)" : br[r.g].t}</span>}
+                      <CardImg c={r.c} />
                       <span className="nm">
                         {r.c.n}
                         <small>

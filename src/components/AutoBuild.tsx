@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
-import { POTS, POT_IMG, type PotCard } from "@/data/potentials";
+import { useMemo } from "react";
+import { POTS } from "@/data/potentials";
 import { bestBuild, cardText, cardsFor, DPS_DEF, type Advice } from "@/lib/dps";
 import { CHM, isSingle } from "@/lib/core";
 import { update, useStore } from "@/lib/store";
 import { Avatar, Rule } from "./common";
+import { CardImg } from "./CardImg";
 
 const GROUPS: [Advice, string, string][] = [
   ["core", "การ์ดแกน · เลือกใบนี้", "แกน"],
@@ -13,14 +14,6 @@ const GROUPS: [Advice, string, string][] = [
 ];
 const KIND = ["", "แกน", "หายาก", "ทั่วไป"];
 
-function CardImg({ c }: { c: PotCard }) {
-  const [bad, setBad] = useState(false);
-  return (
-    <span className={"pc-img k" + c.k} aria-hidden="true">
-      {!bad && <img alt="" src={POT_IMG + c.i + ".webp"} width={64} height={64} loading="lazy" referrerPolicy="no-referrer" onError={() => setBad(true)} />}
-    </span>
-  );
-}
 
 /** System build for a hand-picked trio: branch per member, then which potential cards to take and to what level, with card art */
 export default function AutoBuild({ m }: { m: string[] }) {

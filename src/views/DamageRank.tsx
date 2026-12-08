@@ -67,8 +67,10 @@ function RankTable({ rows, rawHead }: { rows: Row[]; rawHead: string }) {
                 {r.calc && <small className="calc">คิดด้วยเครื่องคิดดาเมจเต็ม</small>}
               </th>
               <td className="pct">
-                <span>{r.pct.toFixed(2)}%</span>
-                <i style={{ scale: `${r.pct / 100} 1` }} />
+                <div className="pctw">
+                  <span>{r.pct.toFixed(2)}%</span>
+                  <i style={{ scale: `${r.pct / 100} 1` }} />
+                </div>
               </td>
               <td className="num">{r.raw}</td>
               {r.m.map(([n, l, ro]) => (

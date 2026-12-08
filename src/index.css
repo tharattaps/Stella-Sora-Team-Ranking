@@ -327,19 +327,22 @@ svg.lucide { flex: none; }
   /* sheet */
   .rank { overflow: auto; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); margin-bottom: 8px; }
   .rank table { border-collapse: collapse; min-width: 100%; font-size: 15px; }
-  .rank thead th { background: #2f4c6d; color: #fff; font: 500 15px "Kanit", sans-serif; padding: 10px 12px; text-align: center; white-space: nowrap; border-right: 1px solid #ffffff2e; }
-  .rank tbody tr:nth-child(even) { background: color-mix(in srgb, var(--line) 35%, transparent); }
+  .rank thead th { background: var(--band); color: var(--band-ink); font: 500 15px "Kanit", sans-serif; padding: 10px 12px; text-align: center; white-space: nowrap; border-right: 1px solid #ffffff40; }
+  .rank tbody tr:nth-child(even) { background: var(--tealsoft); }
   .rank tbody th, .rank td { padding: 6px 12px; border-right: 1px solid var(--line); vertical-align: middle; }
   .rank tbody th { text-align: left; font: 500 15px "Kanit", sans-serif; min-width: 220px; }
-  .rank .pct { min-width: 220px; display: flex; align-items: center; gap: 8px; border-right: 0; }
+  .rank .pct { min-width: 220px; }
+  .rank .pctw { display: flex; align-items: center; gap: 8px; }
   .rank .pct span { width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; flex: none; }
-  .rank .pct i { display: block; height: 36px; flex: 1; background: #f28c71; transform-origin: left; }
+  .rank .pct i { display: block; height: 12px; flex: 1; background: var(--teal); border-radius: 6px; transform-origin: left; }
+  .rank tbody tr:first-child .pct i { background: var(--pink); }
   .rank .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
   .rank small.calc { display: block; font: 400 12px "Sarabun", sans-serif; color: var(--mute); }
   .rkw { display: flex; align-items: center; gap: 10px; white-space: nowrap; line-height: 1.25; }
+  .rkw svg { display: inline; vertical-align: -2px; margin-left: 4px; color: var(--teal); }
   .rkw small { color: var(--mute); font-size: 13px; }
-  .auto { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 16px; color: #fff; font-size: 13px; font-weight: 600; }
-  .auto.man { background: #ef5a5a; } .auto.dec { background: #f5b301; color: #3a2a00; }
+  .auto { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 16px; font-size: 13px; font-weight: 600; }
+  .auto.man { background: color-mix(in srgb, var(--warn) 16%, transparent); color: light-dark(#c2410c, #fdba74); } .auto.dec { background: light-dark(#fff3cd, #3d3112); color: light-dark(#7a4b00, #fcd34d); }
   .dmgrank { margin-bottom: 32px; }
   .xls { overflow: auto; max-height: 70vh; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); }
   .xls table { border-collapse: collapse; font-size: 14px; min-width: 100%; }

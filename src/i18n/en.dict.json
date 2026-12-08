@@ -785,5 +785,22 @@
   "ไม่ได้คิดดาเมจ Mark (Flamebloom) เพราะตัวคูณขึ้นกับ Breakthrough": "Mark damage (Flamebloom) not counted because its multiplier depends on Breakthrough",
   "ไม่ได้คิดดาเมจ Terra Mark เพราะตัวคูณขึ้นกับ Breakthrough": "Terra Mark damage not counted because its multiplier depends on Breakthrough",
   "ไม่ได้คิดดาเมจ Umbra Mark เพราะตัวคูณขึ้นกับ Breakthrough": "Umbra Mark damage not counted because its multiplier depends on Breakthrough",
-  "ไม่ได้นับ)": "not counted)"
+  "ไม่ได้นับ)": "not counted)",
+  "บิลด์ที่ระบบจัดให้": "System build",
+  "การ์ดแกน · เลือกใบนี้": "Core cards · take these",
+  "อัปถึง Lv 6 · ดาเมจหายเกิน 5% ถ้าไม่เอา": "Raise to Lv 6 · over 5% damage lost without it",
+  "อัปบ้าง · ระบบตั้งไว้ Lv 3": "Raise a little · system sets Lv 3",
+  "Lv 1 ก็พอ": "Lv 1 is enough",
+  "# ใบ": "# cards",
+  "ไม่ต้องเลือก # ใบ (ไม่เพิ่มดาเมจในระบบ)": "Skip # cards (no damage gain in the system)",
+  "ปรับเลเวลเองและดูดาเมจในแท็บเครื่องคิดบิลด์ DPS": "Adjust levels and see damage in the DPS build calculator tab",
+  "การ์ดตามแหล่งและไกด์ของแต่ละตัว": "Cards from sources and guides for each member",
+  "ยังไม่มีข้อมูลการ์ดของ": "No card data yet for",
+  "ระบบจึงจัดบิลด์ให้ไม่ได้": "so the system cannot build it",
+  "ระบบลองทุกบิลด์ของทั้ง 3 ตัว เลือกชุดที่ดาเมจทีมสูงสุด (": "The system tries every build of all 3 members, picks the set with the highest team damage (",
+  ") แล้วลองเอาการ์ดออกทีละใบเพื่อดูว่าดาเมจหายเท่าไหร่ ตัวเลขเป็นค่าประมาณ ยังไม่ได้ทดสอบในเกม เอาเมาส์ชี้การ์ดเพื่อดูคำอธิบาย": "), then removes one card at a time to see how much damage is lost. Numbers are estimates, not tested in game. Hover a card to see its effect",
+  "เลือก Trekker 3 ตัวและตำแหน่งเอง แล้วให้ระบบจัดการ์ด Potential, Disc และ Emblem ให้ในที่เดียว": "Pick 3 Trekkers and their positions, and the system arranges Potential cards, Discs and Emblems in one place",
+  "เลือก Trekker 3 ตัวและตำแหน่งเอง แล้วให้ระบบจัดการ์ด Potential, Disc และ Emblem ให้ในที่เดียว (รายชื่อมีเฉพาะตัวที่คุณมี)": "Pick 3 Trekkers and their positions, and the system arranges Potential cards, Discs and Emblems in one place (list shows only Trekkers you own)",
+  "ไม่เอาแล้วดาเมจหาย #%": "#% damage lost without it",
+  "ใช้ได้ทุกบิลด์": "any build"
 }

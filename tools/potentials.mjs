@@ -19,7 +19,7 @@ const out = {};
 for (const c of src.data) {
   if (!chars.includes(`"${c.c}"`)) throw new Error("Unknown Trekker " + c.c);
   const role = (r) =>
-    r.builds.map((b) => ({ t: b.t, d: b.d, c: b.cards.map((x) => ({ n: x.n, k: kind(x), d: clean(x.d), p: x.p.map(param) })) }));
+    r.builds.map((b) => ({ t: b.t, d: b.d, c: b.cards.map((x) => ({ n: x.n, k: kind(x), i: x.icon, d: clean(x.d), p: x.p.map(param) })) }));
   const R = Object.fromEntries(c.roles.map((r) => [r.role === "main" ? "Main" : "Support", role(r)]));
   if (!R.Main || !R.Support || R.Main.length !== 3 || R.Support.length !== 3) throw new Error("Unexpected builds for " + c.c);
   out[c.c] = { e: c.e, ...R };
@@ -32,6 +32,8 @@ export interface PotCard {
   n: string;
   /** 1 core (pink), 2 rare (purple), 3 common (orange) */
   k: 1 | 2 | 3;
+  /** gachawiki icon id: potential-icons/<i>.webp */
+  i: string;
   /** effect text with &ParamN& placeholders */
   d: string;
   p: (PotParam | string)[];
@@ -39,6 +41,7 @@ export interface PotCard {
 export interface PotBranch { t: string; d: string; c: PotCard[] }
 /** [build 1, build 2, generic] per role */
 export interface PotChar { e: string; Main: PotBranch[]; Support: PotBranch[] }
+export const POT_IMG = "https://k2b1c5ab57ed98e51.gachawiki.info/stella-sora/potential-icons/";
 export const POTS: Record<string, PotChar> = ${JSON.stringify(out)};
 `;
 fs.writeFileSync("src/data/potentials.ts", ts);

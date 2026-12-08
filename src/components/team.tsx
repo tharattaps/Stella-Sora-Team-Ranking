@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { BUILDS, INFO } from "@/data/builds";
 import { DISCS, EMB } from "@/data/discs";
 import type { Team } from "@/data/types";
@@ -6,6 +6,8 @@ import { st, update } from "@/lib/store";
 import { CHM, embItems, isSingle, matchTeam, own, sysDiscs, sysPick, tierTxt } from "@/lib/core";
 import { cn } from "@/lib/utils";
 import { Avatar, Board, DiscChip, EmbLevels, OpenHint, OwnMark, OwnedSelect, Pots, Rule, Slot, Details } from "./common";
+
+const AutoBuild = lazy(() => import("./AutoBuild"));
 
 /* ---------- Disc + Emblem for one team ---------- */
 
@@ -256,7 +258,34 @@ export function TeamPicker() {
             ))}
           </div>
         </div>
-        <TeamBody t={t} m={m} same />
+        <Suspense fallback={<p className="small">กำลังโหลดข้อมูลการ์ด…</p>}>
+          <AutoBuild m={m} />
+        </Suspense>
+        <div className="gearbox">
+          <TeamGear t={t} m={m} />
+        </div>
+        <details className="wp">
+          <summary>การ์ดตามแหล่งและไกด์ของแต่ละตัว</summary>
+          <div className="wpin">
+            {t.board ? (
+              <Board id={t.board} />
+            ) : (
+              m.map((n, j) => (
+                <div className="row" key={n}>
+                  <div className="rowh">
+                    <h3>{n}</h3>
+                    <span className="role">
+                      {j ? "ซัพ" : "ตัวหลัก"} · {CHM[n].role}
+                    </span>
+                  </div>
+                  <div className="rowpad">
+                    <Pots n={n} role={j ? "Support" : "Main"} />
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </details>
       </>
     );
   }
@@ -271,7 +300,7 @@ export function TeamPicker() {
           <div>
             <b className="who" style={{ font: '500 18px "Kanit", sans-serif' }}>จัดทีมเอง</b>
             <div className="small">
-              เลือก Trekker 3 ตัวและตำแหน่งเอง แล้วดูการ์ด Disc และ Emblem ในที่เดียว{st.owned.length ? " (รายชื่อมีเฉพาะตัวที่คุณมี)" : ""}
+              เลือก Trekker 3 ตัวและตำแหน่งเอง แล้วให้ระบบจัดการ์ด Potential, Disc และ Emblem ให้ในที่เดียว{st.owned.length ? " (รายชื่อมีเฉพาะตัวที่คุณมี)" : ""}
             </div>
           </div>
           <OpenHint label="เปิด/ปิด" />

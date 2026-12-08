@@ -2,8 +2,9 @@ import { useSyncExternalStore } from "react";
 import { CH } from "../data/characters";
 import type { BuildRole } from "../data/types";
 import type { CalcLevels, CalcParams } from "./calcModel";
+import type { MemberBuild } from "./dps";
 
-export type View = "teams" | "chars" | "tier" | "mine" | "boss" | "build" | "disc" | "calc" | "sheet";
+export type View = "teams" | "chars" | "tier" | "mine" | "boss" | "build" | "disc" | "calc" | "sheet" | "dps";
 export type Theme = "system" | "light" | "dark";
 
 /** Everything the page remembers. Same shape and storage key as the original artifact, so saved picks carry over. */
@@ -39,6 +40,8 @@ export interface State {
   shc?: string;
   sq?: { k: string; i: number; d: number };
   gopen?: string;
+  /** DPS build calculator: team, use-ult flags and edited builds (none = the system pick) */
+  dps?: { m: string[]; ult?: boolean[]; b?: MemberBuild[] };
   theme?: Theme;
   /** interface language; Thai is the source, English is a translation layer */
   lang?: "th" | "en";

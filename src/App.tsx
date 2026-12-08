@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { applyLang } from "@/i18n/translate";
 import { Monitor, Moon, Search, Sun } from "lucide-react";
 import { CH, ELS, ELTH } from "@/data/characters";
@@ -10,6 +10,7 @@ import { MineView } from "@/views/MineView";
 import { BossView, DiscView } from "@/views/BossDiscViews";
 import { BuildView } from "@/views/BuildView";
 import { CalcView, SheetView } from "@/views/CalcSheetViews";
+const DpsView = lazy(() => import("@/views/DpsView"));
 // Source list copied verbatim from the original footer (static, trusted markup)
 import FOOTER_HTML from "@/data/footer.html?raw";
 
@@ -21,6 +22,7 @@ const TABS: [View, string][] = [
   ["boss", "ไกด์ตีบอส"],
   ["build", "บิลด์ + Emblem"],
   ["disc", "Disc ทั้งหมด"],
+  ["dps", "เครื่องคิดบิลด์ DPS"],
   ["calc", "ไกด์ระบบคิดเอง"],
   ["sheet", "ตาราง (Sheet)"],
 ];
@@ -35,6 +37,11 @@ const VIEWS: Record<View, () => React.JSX.Element> = {
   disc: DiscView,
   calc: CalcView,
   sheet: SheetView,
+  dps: () => (
+    <Suspense fallback={<p className="small">กำลังโหลดข้อมูลการ์ด…</p>}>
+      <DpsView />
+    </Suspense>
+  ),
 };
 
 function hintFor(view: View, bv?: string): string {
@@ -59,6 +66,8 @@ function hintFor(view: View, bv?: string): string {
       return "Disc ทั้งหมดจาก stelladb · ป้ายสีบอกวิธีได้ เฉพาะ Disc ที่ผมหาแหล่งยืนยันได้";
     case "calc":
       return "จัดทีมเองแล้วให้ระบบช่วยคิดว่าควรจัดยังไง พร้อมดาเมจของทีม ระบบคิดจากตัวคูณสกิล (เลเวลสกิล 10) และค่าการ์ด Lv1–6 ในวิกิ รวมกับค่าความถี่ที่สมมติไว้ ยังไม่ได้ทดสอบในเกมจริง";
+    case "dps":
+      return "เลือกทีม 3 ตัว ระบบจะจัดบิลด์ การ์ดแกน และเลเวลการ์ด Potential ที่ให้ดาเมจรวมสูงสุด แก้เลเวลเองได้แล้วดูดาเมจเปลี่ยนทันที";
     case "sheet":
       return 'Trekker ครบทุกตัว · Kaede, Leafia, Karin คำนวณจากโมเดลในแท็บ "ไกด์ระบบคิดเอง" (ดาเมจเป็นเท่าของ ATK ใน 60 วิ) ตัวอื่นระบบอ่านคำอธิบายบิลด์และการ์ด จึงไม่มีตัวเลขดาเมจ';
   }

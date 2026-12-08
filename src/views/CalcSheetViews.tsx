@@ -1,10 +1,10 @@
-import { useState } from "react";
-import { ArrowDown, ArrowUp, Copy } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { CH } from "@/data/characters";
-import { SHEETS, own, sheetData, type Cell, type SheetKey } from "@/lib/core";
+import { SHEETS, own, sheetData, type SheetKey } from "@/lib/core";
 import { st, update } from "@/lib/store";
 import { OwnBar } from "@/components/common";
 import { AdvisorView } from "./AdvisorView";
+import { DamageRank } from "./DamageRank";
 
 /** The advisor now holds the damage calculator (Kaede, Leafia, Karin) per team member */
 export function CalcView() {
@@ -12,7 +12,6 @@ export function CalcView() {
 }
 
 export function SheetView() {
-  const [msg, setMsg] = useState("");
   const D = sheetData();
   const sh: SheetKey = st.sh && st.sh in SHEETS ? st.sh : "sum";
   const f = st.shc || "ทุกตัว";
@@ -23,22 +22,12 @@ export function SheetView() {
       (a, b) => (typeof a[sq.i] === "number" && typeof b[sq.i] === "number" ? (a[sq.i] as number) - (b[sq.i] as number) : String(a[sq.i]).localeCompare(String(b[sq.i]))) * sq.d,
     );
   const head = SHEETS[sh].h;
-  const copy = () => {
-    const all: Cell[][] = [[...head], ...rows];
-    const csv = all.map((r) => r.map((c) => (/[",\n]/.test(String(c)) ? '"' + String(c).replace(/"/g, '""') + '"' : String(c))).join(",")).join("\n");
-    try {
-      navigator.clipboard.writeText(csv).then(
-        () => setMsg("คัดลอกแล้ว " + rows.length + " แถว"),
-        () => setMsg("คัดลอกไม่สำเร็จ"),
-      );
-    } catch {
-      setMsg("คัดลอกไม่สำเร็จ");
-    }
-  };
   const names = ["ทุกตัว", ...CH.map((c) => c.n).sort((a, b) => (own(b) ? 1 : 0) - (own(a) ? 1 : 0) || a.localeCompare(b))];
   return (
     <>
       <OwnBar />
+      <DamageRank />
+      <h2 className="elh">ตารางข้อมูล</h2>
       <p className="note2">
         <b>ไกด์นี้ระบบคิดเอง ยังไม่ได้ทดสอบในเกม</b> ตัวที่ "คำนวณดาเมจ": ค่าความถี่เป็นค่าสมมติ (ดูแผ่น "ค่าสมมติ") กฎเลเวล ดาเมจหายไป 5% ขึ้นไป = 6, 1.5–5% = 1+, ต่ำกว่านั้น = 1 · ตัวที่ "อ่านคำอธิบาย": การ์ดแกน = เอา, ม่วงที่เพิ่มดาเมจหรือบัฟทีม = 6, ส้ม = 1+, ไม่เพิ่มดาเมจ = 1 · การ์ดอัปได้สูงสุด Lv.6 · ตัวที่คุณมีอยู่บนสุด
       </p>
@@ -61,11 +50,6 @@ export function SheetView() {
             ))}
           </select>
         </label>
-        <button className="mini" onClick={copy}>
-          <Copy size={16} strokeWidth={1.75} />
-          คัดลอกเป็น CSV
-        </button>
-        <span className="small" role="status">{msg}</span>
       </div>
       <div className="xls">
         <table>
@@ -102,7 +86,7 @@ export function SheetView() {
           </tbody>
         </table>
       </div>
-      <p className="tnote">{rows.length} แถว · กดหัวคอลัมน์เพื่อเรียง · ปุ่ม "คัดลอกเป็น CSV" คัดลอกตารางที่แสดงอยู่ไปวางใน Excel หรือ Google Sheets ได้</p>
+      <p className="tnote">{rows.length} แถว · กดหัวคอลัมน์เพื่อเรียง</p>
     </>
   );
 }

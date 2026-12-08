@@ -1,8 +1,11 @@
+import { lazy, Suspense } from "react";
 import { CH, NOTE, ODD, PGRAW } from "@/data/characters";
 import { TEAMS } from "@/data/allTeams";
 import { CHM, elIdx, elOk, qOk, tierRank, tierTxt } from "@/lib/core";
 import { IMG, goChar, requestUpload, setImage, st } from "@/lib/store";
-import { Avatar, EditBar, OwnToggle, Pots, SkillBox, Stars, WikiPots } from "@/components/common";
+import { Avatar, Details, EditBar, OpenHint, OwnToggle, Pots, SkillBox, Stars, WikiPots } from "@/components/common";
+
+const CharAuto = lazy(() => import("@/components/AutoBuild").then((x) => ({ default: x.CharAuto })));
 
 export function CharsView() {
   const list = CH.filter((c) => elOk(c.e) && qOk([c.n])).sort((a, b) => elIdx(a.e) - elIdx(b.e) || tierRank(a) - tierRank(b) || b.r - a.r);
@@ -44,6 +47,11 @@ export function CharsView() {
                 <p style={{ margin: "8px 0" }}>
                   <button className="mini" onClick={() => goChar(c.n)}>ดูบิลด์ที่ระบบแนะนำ</button>
                 </p>
+                <Details id={"ca-" + c.n} className="wp ca" summary={<>บิลด์ที่ระบบจัด พร้อมภาพการ์ด <OpenHint label="" /></>}>
+                  <Suspense fallback={<p className="small">กำลังโหลดข้อมูลการ์ด…</p>}>
+                    <CharAuto n={c.n} />
+                  </Suspense>
+                </Details>
                 <div className="lab">การ์ดแนะนำ</div>
                 <Pots n={c.n} />
                 <WikiPots c={c.n} />

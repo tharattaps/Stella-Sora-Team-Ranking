@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { CH } from "@/data/characters";
 import { BUILDS, INFO, TAGN } from "@/data/builds";
 import { TEAMS } from "@/data/allTeams";
@@ -8,6 +9,9 @@ import { CALC, CHM, bossFit, elIdx, elOk, embItems, isSingle, onlyOwn, own, ownF
 import { goBuild, nav, st, update } from "@/lib/store";
 import { Avatar, Board, Details, DiscChip, EditBar, EmbLevels, LvChip, OwnBar, OwnMark, OwnToggle, Pots, Rule, SkillBox, Stars, ThumbIf, WikiPots } from "@/components/common";
 import { SLOTS, TbSelects, TrioNotes } from "@/components/team";
+
+const AutoBuild = lazy(() => import("@/components/AutoBuild"));
+const CharAuto = lazy(() => import("@/components/AutoBuild").then((x) => ({ default: x.CharAuto })));
 
 function ModeChips() {
   const single = isSingle();
@@ -22,7 +26,7 @@ function ModeChips() {
 const PickBadge = ({ how }: { how: string }) => <Rule>{how === "calc" ? "คำนวณดาเมจ" : "อ่านคำอธิบาย"}</Rule>;
 
 /** System build for one character in one role */
-function RoleBlock({ n, r, single, label }: { n: string; r: BuildRole; single: boolean; label?: string }) {
+function RoleBlock({ n, r, single, label, embOnly }: { n: string; r: BuildRole; single: boolean; label?: string; embOnly?: boolean }) {
   const W = WIKI[n][r];
   const p = sysPick(n, r, single);
   const b = W[p.i];
@@ -39,16 +43,24 @@ function RoleBlock({ n, r, single, label }: { n: string; r: BuildRole; single: b
         ) : (
           <b>{r === "Main" ? "ถ้าใช้เป็นตัวหลัก" : "ถ้าใช้เป็นซัพ"}</b>
         )}
-        <span className="badge">{b.b}</span>
-        <PickBadge how={p.how} />
+        {!embOnly && (
+          <>
+            <span className="badge">{b.b}</span>
+            <PickBadge how={p.how} />
+          </>
+        )}
       </div>
-      <p className="tnote">{b.d}</p>
-      <p className="small" style={{ margin: "0 0 8px" }}>{p.why}</p>
-      <div className="wcs">
-        {sysCards(n, r, p).map((x) => (
-          <LvChip key={x.n} x={x} />
-        ))}
-      </div>
+      {!embOnly && (
+        <>
+          <p className="tnote">{b.d}</p>
+          <p className="small" style={{ margin: "0 0 8px" }}>{p.why}</p>
+          <div className="wcs">
+            {sysCards(n, r, p).map((x) => (
+              <LvChip key={x.n} x={x} />
+            ))}
+          </div>
+        </>
+      )}
       <div className="small" style={{ marginTop: 8 }}>Emblem แยกตามเลเวล</div>
       <EmbLevels n={n} items={embItems(n, r, p)} sys />
     </div>
@@ -105,17 +117,17 @@ function CharGuide({ n, open }: { n: string; open: boolean }) {
           <span className="small">{ROLEN[C.role] || C.role}</span>
         </div>
         <SkillBox c={n} />
-        <h3 className="sub">บิลด์ที่ระบบแนะนำ ({single ? "บอสตัวเดียว" : "ศัตรูหลายตัว"})</h3>
+        <Suspense fallback={<p className="small">กำลังโหลดข้อมูลการ์ด…</p>}>
+          <CharAuto n={n} />
+        </Suspense>
+        <h3 className="sub">Emblem ที่ระบบแนะนำ ({single ? "บอสตัวเดียว" : "ศัตรูหลายตัว"})</h3>
         <div className="mb">
-          <RoleBlock n={n} r="Main" single={single} />
-          <RoleBlock n={n} r="Support" single={single} />
+          <RoleBlock n={n} r="Main" single={single} embOnly />
+          <RoleBlock n={n} r="Support" single={single} embOnly />
         </div>
         <p className="tnote">
           <Rule />{" "}
-          {CALC[n]
-            ? "เลเวลการ์ดมาจากเครื่องคิดดาเมจ"
-            : "การ์ดแกน = เอา · การ์ดม่วงที่เพิ่มดาเมจหรือบัฟทีม = Lv 6 · การ์ดส้ม = 1+ (อัปเท่าที่ทำได้) · การ์ดที่ไม่เพิ่มดาเมจ = 1 · ประเภทการ์ดอ่านจากคำอธิบายการ์ดในวิกิ ยังไม่ได้คำนวณดาเมจจริง"}{" "}
-          · Emblem เลียนแบบรูปแบบที่พบบ่อยในบิลด์ชุมชน ไม่ได้วัดดาเมจ
+          Emblem เลียนแบบรูปแบบที่พบบ่อยในบิลด์ชุมชน ไม่ได้วัดดาเมจ
         </p>
         <h3 className="sub">ทีม</h3>
         {tm.length ? (
@@ -229,11 +241,15 @@ function TeamBuilder() {
       {head}
       <TrioNotes m={m} mixMsg="ทีมแนะนำจากแหล่งที่ค้นใช้ธาตุเดียวกันทั้งทีม" />
       {m.length < 3 && <p className="tnote">ซัพที่ระบบแนะนำ (ธาตุ {e}): {sug.length ? sug.map((c) => c.n).join(", ") : "คุณไม่มีตัวธาตุนี้เพิ่ม"}</p>}
+      <Suspense fallback={<p className="small">กำลังโหลดข้อมูลการ์ด…</p>}>
+        <AutoBuild m={st.tb.filter(Boolean)} />
+      </Suspense>
+      <h3 className="sub">Emblem ที่ระบบแนะนำ</h3>
       <div className="mb">
-        {st.tb.map((n, i) => (n ? <RoleBlock key={n + i} n={n} r={i ? "Support" : "Main"} single={single} label={SLOTS[i]} /> : null))}
+        {st.tb.map((n, i) => (n ? <RoleBlock key={n + i} n={n} r={i ? "Support" : "Main"} single={single} label={SLOTS[i]} embOnly /> : null))}
       </div>
       <p className="tnote">
-        <Rule /> การ์ดแกน = เอา · การ์ดม่วงที่เพิ่มดาเมจหรือบัฟทีม = Lv 6 · ส้ม = 1+ · ไม่เพิ่มดาเมจ = 1 (Kaede, Leafia, Karin ใช้เครื่องคิดดาเมจ) · Emblem เลียนแบบรูปแบบในบิลด์ชุมชน
+        <Rule /> Emblem เลียนแบบรูปแบบที่พบบ่อยในบิลด์ชุมชน ไม่ได้วัดดาเมจ
       </p>
       <h3 className="sub">Disc ธาตุ {e} ของตัวหลัก</h3>
       <div className="dl">{discs.length ? discs.map((d) => <DiscChip key={d[0]} d={d} />) : <span className="none">ยังไม่พบ</span>}</div>

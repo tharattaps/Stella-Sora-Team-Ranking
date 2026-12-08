@@ -134,26 +134,34 @@ export function TeamGear({ t, m }: { t: Team; m: string[] }) {
 export function TeamBody({ t, m, same }: { t: Team; m: string[]; same: boolean }) {
   return (
     <>
-      {t.board && same ? (
-        <Board id={t.board} />
-      ) : (
-        m.map((n, j) => (
-          <div className="row" key={n}>
-            <div className="rowh">
-              <h3>{n}</h3>
-              <span className="role">
-                {j ? "ซัพ" : "ตัวหลัก"} · {CHM[n].role}
-              </span>
-            </div>
-            <div className="rowpad">
-              <Pots n={n} role={j ? "Support" : "Main"} />
-            </div>
-          </div>
-        ))
-      )}
+      <Suspense fallback={<p className="small">กำลังโหลดข้อมูลการ์ด…</p>}>
+        <AutoBuild m={m} />
+      </Suspense>
       <div className="gearbox">
         <TeamGear t={t} m={m} />
       </div>
+      <details className="wp">
+        <summary>การ์ดตามแหล่งและไกด์ของแต่ละตัว</summary>
+        <div className="wpin">
+          {t.board && same ? (
+            <Board id={t.board} />
+          ) : (
+            m.map((n, j) => (
+              <div className="row" key={n}>
+                <div className="rowh">
+                  <h3>{n}</h3>
+                  <span className="role">
+                    {j ? "ซัพ" : "ตัวหลัก"} · {CHM[n].role}
+                  </span>
+                </div>
+                <div className="rowpad">
+                  <Pots n={n} role={j ? "Support" : "Main"} />
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </details>
     </>
   );
 }
@@ -258,34 +266,7 @@ export function TeamPicker() {
             ))}
           </div>
         </div>
-        <Suspense fallback={<p className="small">กำลังโหลดข้อมูลการ์ด…</p>}>
-          <AutoBuild m={m} />
-        </Suspense>
-        <div className="gearbox">
-          <TeamGear t={t} m={m} />
-        </div>
-        <details className="wp">
-          <summary>การ์ดตามแหล่งและไกด์ของแต่ละตัว</summary>
-          <div className="wpin">
-            {t.board ? (
-              <Board id={t.board} />
-            ) : (
-              m.map((n, j) => (
-                <div className="row" key={n}>
-                  <div className="rowh">
-                    <h3>{n}</h3>
-                    <span className="role">
-                      {j ? "ซัพ" : "ตัวหลัก"} · {CHM[n].role}
-                    </span>
-                  </div>
-                  <div className="rowpad">
-                    <Pots n={n} role={j ? "Support" : "Main"} />
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </details>
+        <TeamBody t={t} m={m} same />
       </>
     );
   }

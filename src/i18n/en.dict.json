@@ -802,5 +802,14 @@
   "เลือก Trekker 3 ตัวและตำแหน่งเอง แล้วให้ระบบจัดการ์ด Potential, Disc และ Emblem ให้ในที่เดียว": "Pick 3 Trekkers and their positions, and the system arranges Potential cards, Discs and Emblems in one place",
   "เลือก Trekker 3 ตัวและตำแหน่งเอง แล้วให้ระบบจัดการ์ด Potential, Disc และ Emblem ให้ในที่เดียว (รายชื่อมีเฉพาะตัวที่คุณมี)": "Pick 3 Trekkers and their positions, and the system arranges Potential cards, Discs and Emblems in one place (list shows only Trekkers you own)",
   "ไม่เอาแล้วดาเมจหาย #%": "#% damage lost without it",
-  "ใช้ได้ทุกบิลด์": "any build"
+  "ใช้ได้ทุกบิลด์": "any build",
+  "ระบบลองทุกบิลด์ของทุกตัวในทีม เลือกชุดที่ดาเมจทีมสูงสุด (": "The system tries every build of each team member, picks the set with the highest team damage (",
+  "ระบบลองทุกบิลด์ เลือกชุดที่ดาเมจทีมสูงสุด (": "The system tries every build, picks the set with the highest team damage (",
+  ") แล้วลองเอาการ์ดออกทีละใบ ตัวเลขเป็นค่าประมาณ ยังไม่ได้ทดสอบในเกม": "), then removes one card at a time. Numbers are estimates, not tested in game",
+  "ถ้าใช้เป็นตัวหลัก · คิดดาเมจตัวเดียว": "As main · damage counted alone",
+  "บิลด์ที่ระบบจัด พร้อมภาพการ์ด": "System build with card art",
+  "Emblem ที่ระบบแนะนำ": "System Emblem picks",
+  "Emblem เลียนแบบรูปแบบที่พบบ่อยในบิลด์ชุมชน ไม่ได้วัดดาเมจ": "Emblems follow common community build patterns, damage not measured",
+  "ถ้าใช้เป็นตัวหลัก · ทีม": "As main · team",
+  "ถ้าใช้เป็นซัพ · ทีม": "As support · team"
 }

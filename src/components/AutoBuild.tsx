@@ -2,9 +2,9 @@ import { useMemo, type ReactNode } from "react";
 import { CH } from "@/data/characters";
 import { TEAMS } from "@/data/allTeams";
 import { POTS } from "@/data/potentials";
-import { bestBuild, cardText, cardsFor, DPS_DEF, type Advice, type BestResult } from "@/lib/dps";
+import { bestBuild, cardText, cardsFor, DPS_DEF, fullBuild, teamDps, type Advice, type BestResult } from "@/lib/dps";
 import { CHM, isSingle, tierRank } from "@/lib/core";
-import { update, useStore } from "@/lib/store";
+import { st, update, useStore } from "@/lib/store";
 import { Avatar, Rule } from "./common";
 import { CardImg } from "./CardImg";
 
@@ -86,6 +86,53 @@ function Member({ best, j, sub }: { best: BestResult; j: number; sub: ReactNode 
   );
 }
 
+/** How close the picked levels get to the same build with every card at Lv 6, 0–100 */
+function estScore(best: BestResult, single: boolean) {
+  const full = teamDps(best.builds.map((b) => fullBuild(b.n, b.role, b.b, b.ult)), single).total;
+  return full > 0 ? Math.min(100, (best.res.total / full) * 100) : 0;
+}
+
+function RecInput({ k, f, label, max }: { k: string; f: "s" | "l"; label: string; max: number }) {
+  const v = st.rec?.[k]?.[f];
+  return (
+    <label>
+      {label}
+      <input
+        type="number"
+        inputMode="numeric"
+        min={0}
+        max={max}
+        value={v ?? ""}
+        placeholder="-"
+        onChange={(e) =>
+          update((s) => {
+            const n = e.target.value === "" ? undefined : Math.max(0, Math.min(max, Math.round(+e.target.value)));
+            s.rec = { ...(s.rec || {}), [k]: { ...(s.rec?.[k] || {}), [f]: n } };
+          })
+        }
+      />
+    </label>
+  );
+}
+
+/** Estimated build score next to the player's own Ascension record score and level */
+function ScoreBox({ best, single, k }: { best: BestResult; single: boolean; k: string }) {
+  const sc = estScore(best, single);
+  return (
+    <div className="ab-sc">
+      <div className="est" title="ดาเมจของบิลด์ที่ระบบจัด เทียบกับบิลด์เดียวกันที่อัปการ์ดทุกใบถึง Lv 6 (= 100)">
+        <span>คะแนนบิลด์ (ระบบประเมิน)</span>
+        <b>{sc.toFixed(0)}</b>
+        <small>/ 100</small>
+      </div>
+      <div className="rec">
+        <RecInput k={k} f="s" label="คะแนนเรคคอร์ดจาก Ascension" max={9999999} />
+        <RecInput k={k} f="l" label="เลเวลเรคคอร์ด" max={99} />
+      </div>
+    </div>
+  );
+}
+
 const Missing = ({ m }: { m: string[] }) => <p className="tnote">ยังไม่มีข้อมูลการ์ดของ {m.filter((n) => !POTS[n]).join(", ")} ระบบจึงจัดบิลด์ให้ไม่ได้</p>;
 
 const Head = () => (
@@ -106,6 +153,7 @@ export default function AutoBuild({ m }: { m: string[] }) {
       <p className="tnote">
         ระบบลองทุกบิลด์ของทุกตัวในทีม เลือกชุดที่ดาเมจทีมสูงสุด ({single ? "บอสตัวเดียว" : "ศัตรูหลายตัว"}) แล้วลองเอาการ์ดออกทีละใบเพื่อดูว่าดาเมจหายเท่าไหร่ ตัวเลขเป็นค่าประมาณ ยังไม่ได้ทดสอบในเกม เอาเมาส์ชี้การ์ดเพื่อดูคำอธิบาย
       </p>
+      <ScoreBox best={best} single={single} k={"t:" + m.join("/")} />
       <div className="ab-cols">
         {best.builds.map((b, j) => (
           <Member key={b.n} best={best} j={j} sub={<>{j ? "ซัพ" : "ตัวหลัก"} · {CHM[b.n]?.e}</>} />
@@ -157,8 +205,16 @@ export function CharAuto({ n }: { n: string }) {
         ระบบลองทุกบิลด์ เลือกชุดที่ดาเมจทีมสูงสุด ({single ? "บอสตัวเดียว" : "ศัตรูหลายตัว"}) แล้วลองเอาการ์ดออกทีละใบ ตัวเลขเป็นค่าประมาณ ยังไม่ได้ทดสอบในเกม
       </p>
       <div className="ab-cols">
-        <Member best={bm} j={0} sub={T.main.length > 1 ? <>ถ้าใช้เป็นตัวหลัก · ทีม {T.main.join(" / ")}</> : "ถ้าใช้เป็นตัวหลัก · คิดดาเมจตัวเดียว"} />
-        {bs && T.sup && <Member best={bs} j={js} sub={<>ถ้าใช้เป็นซัพ · ทีม {T.sup.join(" / ")}</>} />}
+        <div className="ab-col">
+          <ScoreBox best={bm} single={single} k={"c:Main:" + n} />
+          <Member best={bm} j={0} sub={T.main.length > 1 ? <>ถ้าใช้เป็นตัวหลัก · ทีม {T.main.join(" / ")}</> : "ถ้าใช้เป็นตัวหลัก · คิดดาเมจตัวเดียว"} />
+        </div>
+        {bs && T.sup && (
+          <div className="ab-col">
+            <ScoreBox best={bs} single={single} k={"c:Support:" + n} />
+            <Member best={bs} j={js} sub={<>ถ้าใช้เป็นซัพ · ทีม {T.sup.join(" / ")}</>} />
+          </div>
+        )}
       </div>
     </section>
   );

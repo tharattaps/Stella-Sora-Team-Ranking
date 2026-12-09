@@ -42,8 +42,6 @@ export interface State {
   gopen?: string;
   /** DPS build calculator: team, use-ult flags and edited builds (none = the system pick) */
   dps?: { m: string[]; ult?: boolean[]; b?: MemberBuild[] };
-  /** Ascension record score and record level the player typed in, per build key */
-  rec?: Record<string, { s?: number; l?: number }>;
   theme?: Theme;
   /** interface language; Thai is the source, English is a translation layer */
   lang?: "th" | "en";

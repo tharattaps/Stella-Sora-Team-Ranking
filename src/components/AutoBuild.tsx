@@ -4,7 +4,7 @@ import { TEAMS } from "@/data/allTeams";
 import { POTS } from "@/data/potentials";
 import { bestBuild, cardText, cardsFor, DPS_DEF, fullBuild, teamDps, type Advice, type BestResult } from "@/lib/dps";
 import { CHM, isSingle, tierRank } from "@/lib/core";
-import { st, update, useStore } from "@/lib/store";
+import { update, useStore } from "@/lib/store";
 import { Avatar, Rule } from "./common";
 import { CardImg } from "./CardImg";
 
@@ -92,31 +92,8 @@ function estScore(best: BestResult, single: boolean) {
   return full > 0 ? Math.min(100, (best.res.total / full) * 100) : 0;
 }
 
-function RecInput({ k, f, label, max }: { k: string; f: "s" | "l"; label: string; max: number }) {
-  const v = st.rec?.[k]?.[f];
-  return (
-    <label>
-      {label}
-      <input
-        type="number"
-        inputMode="numeric"
-        min={0}
-        max={max}
-        value={v ?? ""}
-        placeholder="-"
-        onChange={(e) =>
-          update((s) => {
-            const n = e.target.value === "" ? undefined : Math.max(0, Math.min(max, Math.round(+e.target.value)));
-            s.rec = { ...(s.rec || {}), [k]: { ...(s.rec?.[k] || {}), [f]: n } };
-          })
-        }
-      />
-    </label>
-  );
-}
-
-/** Estimated build score next to the player's own Ascension record score and level */
-function ScoreBox({ best, single, k }: { best: BestResult; single: boolean; k: string }) {
+/** Estimated build score */
+function ScoreBox({ best, single }: { best: BestResult; single: boolean }) {
   const sc = estScore(best, single);
   return (
     <div className="ab-sc">
@@ -124,10 +101,6 @@ function ScoreBox({ best, single, k }: { best: BestResult; single: boolean; k: s
         <span>คะแนนบิลด์ (ระบบประเมิน)</span>
         <b>{sc.toFixed(0)}</b>
         <small>/ 100</small>
-      </div>
-      <div className="rec">
-        <RecInput k={k} f="s" label="คะแนนเรคคอร์ดจาก Ascension" max={9999999} />
-        <RecInput k={k} f="l" label="เลเวลเรคคอร์ด" max={99} />
       </div>
     </div>
   );
@@ -153,7 +126,7 @@ export default function AutoBuild({ m }: { m: string[] }) {
       <p className="tnote">
         ระบบลองทุกบิลด์ของทุกตัวในทีม เลือกชุดที่ดาเมจทีมสูงสุด ({single ? "บอสตัวเดียว" : "ศัตรูหลายตัว"}) แล้วลองเอาการ์ดออกทีละใบเพื่อดูว่าดาเมจหายเท่าไหร่ ตัวเลขเป็นค่าประมาณ ยังไม่ได้ทดสอบในเกม เอาเมาส์ชี้การ์ดเพื่อดูคำอธิบาย
       </p>
-      <ScoreBox best={best} single={single} k={"t:" + m.join("/")} />
+      <ScoreBox best={best} single={single} />
       <div className="ab-cols">
         {best.builds.map((b, j) => (
           <Member key={b.n} best={best} j={j} sub={<>{j ? "ซัพ" : "ตัวหลัก"} · {CHM[b.n]?.e}</>} />
@@ -206,12 +179,12 @@ export function CharAuto({ n }: { n: string }) {
       </p>
       <div className="ab-cols">
         <div className="ab-col">
-          <ScoreBox best={bm} single={single} k={"c:Main:" + n} />
+          <ScoreBox best={bm} single={single} />
           <Member best={bm} j={0} sub={T.main.length > 1 ? <>ถ้าใช้เป็นตัวหลัก · ทีม {T.main.join(" / ")}</> : "ถ้าใช้เป็นตัวหลัก · คิดดาเมจตัวเดียว"} />
         </div>
         {bs && T.sup && (
           <div className="ab-col">
-            <ScoreBox best={bs} single={single} k={"c:Support:" + n} />
+            <ScoreBox best={bs} single={single} />
             <Member best={bs} j={js} sub={<>ถ้าใช้เป็นซัพ · ทีม {T.sup.join(" / ")}</>} />
           </div>
         )}

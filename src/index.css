@@ -454,10 +454,6 @@ svg.lucide { flex: none; }
   .ab-sc .est small { margin-left: 4px; }
   .ab-sc .est b { font: 600 32px/1.1 "Kanit", sans-serif; color: var(--teal); font-variant-numeric: tabular-nums; }
   .ab-sc .est small { font-size: 14px; color: var(--mute); }
-  .ab-sc .rec { display: flex; flex-wrap: wrap; gap: 8px 12px; }
-  .ab-sc .rec label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--mute); }
-  .ab-sc .rec input { width: 140px; min-height: 36px; padding: 4px 8px; border: 1.5px solid var(--line); border-radius: var(--r-ctl); background: var(--bg, var(--card)); color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; }
-  .ab-sc .rec label:last-child input { width: 80px; }
   .ab-skip summary { cursor: pointer; font-size: 12px; color: var(--mute); min-height: 32px; display: flex; align-items: center; }
   .ab-skip li { opacity: .6; grid-template-columns: 48px minmax(0, 1fr); }
   @media (max-width: 1100px) { .dps-sum { grid-template-columns: 1fr 1fr; } .dps-sum .bars, .dps-sum .donut { grid-column: 1 / -1; } .dps-cols { grid-template-columns: minmax(0, 1fr); } }
